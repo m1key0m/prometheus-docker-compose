@@ -10,3 +10,8 @@ scrape_configs:
     static_configs:
       - targets: ['fastapi-app:8000']
     metrics_path: '/metrics'
+
+  - job_name: 'flask-app'
+    static_configs:
+      - targets: ['flask-app:5000']
+    metrics_path: '/metrics'

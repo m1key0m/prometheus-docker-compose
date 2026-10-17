@@ -8,6 +8,20 @@ services:
     networks:
       - monitoring
 
+  flask-app:
+    build: ./flask-app
+    ports:
+      - "5001:5000"  # host port 5001 because macOS AirPlay uses 5000
+    networks:
+      - monitoring
+
+  flask-load-generator:
+    build: ./flask-load-generator
+    depends_on:
+      - flask-app
+    networks:
+      - monitoring
+
   prometheus:
     image: prom/prometheus:v2.37.0
     volumes:
